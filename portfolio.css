@@ -1,0 +1,248 @@
+/* --- Base Theme Setup --- */
+:root {
+    --bg-dark: #120e16;       /* Deep dark purple/black background */
+    --card-bg: #1c1c1e;       /* Box containers background */
+    --accent-color: #bf5af2;  /* Electric purple accents */
+    --text-main: #ffffff;
+    --text-muted: #a1a1aa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+/* --- The Layout Container --- */
+.profile-container {
+    display: flex;
+    gap: 30px;
+    max-width: 1000px;
+    width: 100%;
+    align-items: flex-start; /* Crucial for sticky positioning to work */
+}
+
+/* --- Left Sidebar (The Stay-Fixed Mechanic) --- */
+.profile-sidebar {
+    background-color: var(--card-bg);
+    width: 300px;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    /* This handles locking the element while scrolling */
+    position: sticky;
+    top: 40px; 
+}
+/* User Name Styling */
+.user-name {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 15px; /* Creates a clean gap before your social logos */
+    letter-spacing: -0.5px;
+}
+.user-course {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 15px; /* Creates a clean gap before your social logos */
+    letter-spacing: -0.5px;
+}
+/* Avatar Circle */
+.avatar-box {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 25px;
+    border: 3px solid var(--accent-color);
+}
+
+.avatar-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Social Media Grid Link Icons */
+.social-logos {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.social-logos a {
+    width: 45px;
+    height: 45px;
+    background-color: #2c2c2e;
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Hover interactions for specific apps */
+.social-logos a:hover {
+    transform: translateY(-3px);
+}
+.social-logos a:hover .fa-facebook-f { color: #1877f2; }
+.social-logos a:hover .fa-tiktok { color: #00f2fe; }
+.social-logos a:hover .fa-instagram { color: #e1306c; }
+
+/* Contact Details Grouped at the Bottom */
+.contact-details {
+    width: 100%;
+    border-top: 1px solid #2c2c2e;
+    padding-top: 20px;
+    text-align: left;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.contact-item i {
+    color: var(--accent-color);
+    width: 20px;
+}
+
+/* --- Right Content Side (The Scrollable Area) --- */
+.profile-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.content-block {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.content-block h2 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+    border-bottom: 2px solid #2c2c2e;
+    padding-bottom: 8px;
+}
+
+.content-block p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.content-block ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.content-block li {
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    padding-left: 15px;
+    position: relative;
+}
+
+.content-block li::before {
+    content: "•";
+    color: var(--accent-color);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Temporary height layout block for scroll testing */
+.empty-space {
+    padding: 100px 30px;
+    text-align: center;
+}
+
+/* Quick responsive tweak if screen gets tiny */
+@media (max-width: 768px) {
+    .profile-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .profile-sidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+    }
+}
+
+/* Reset some default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    /* Extra padding at the bottom so content doesn't get hidden behind the footer */
+    padding-bottom: 60px; 
+}
+
+/* Dummy content styling just to make the page scrollable */
+.content {
+    padding: 20px;
+    line-height: 1.6;
+    height: 2000px; /* Forces scrolling */
+    background: linear-gradient(to bottom, #f9f9f9, #ddd);
+}
+
+/* --- THE FIXED FOOTER STYLES --- */
+.fixed-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+   background-color: var(--card-bg);
+    color: #fff;
+    display: flex;
+    justify-content: center; /* Centers the nav links horizontally */
+    align-items: center;    /* Centers the nav links vertically */
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2); /* Optional: adds a nice shadow above the footer */
+    z-index: 1000; /* Ensures it stays on top of other content */
+}
+
+/* Styling the navigation links */
+.footer-nav a {
+    color: #bf5af2;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+/* Hover effect for the links */
+.footer-nav a:hover {
+    color: #00bcd4; /* Change to whatever accent color you like */
+}
